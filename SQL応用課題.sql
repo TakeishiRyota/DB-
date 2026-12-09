@@ -1,9 +1,16 @@
 USE employees;
 
+##Q2
+SELECT * FROM titles WHERE title = 'Engineer'
+UNION
+SELECT * FROM titles WHERE title = 'Staff';
+
+##Q3
 SELECT CONCAT(first_name, ' ', last_name) AS full_name
 FROM employees
 ORDER BY first_name ASC, last_name ASC;
 
+##Q4
 SELECT first_name
 FROM employees
 ORDER BY
@@ -17,11 +24,11 @@ ORDER BY
 
 CREATE TABLE departments_bk LIKE departments;
 
+##Q5
 INSERT INTO departments_bk
 SELECT * FROM departments;
 
-SELECT MIN(from_date), MAX(from_date) FROM salaries;
-
+##Q6
 ALTER TABLE salaries DROP FOREIGN KEY salaries_ibfk_1;
 
 ALTER TABLE salaries
@@ -32,14 +39,10 @@ PARTITION BY RANGE COLUMNS (from_date) (
     PARTITION p2000 VALUES LESS THAN ('2005-01-01')
 );
 
-ANALYZE TABLE salaries;
-
-SELECT PARTITION_NAME, TABLE_ROWS
-FROM information_schema.PARTITIONS
-WHERE TABLE_SCHEMA = 'employees' AND TABLE_NAME = 'salaries';
-
+##Q7
 CREATE INDEX idx_title_to_date ON titles (title, to_date);
 
+##Q8
 CREATE INDEX idx_fname_gender_hire ON employees (first_name, gender, hire_date);
 
 CREATE INDEX idx_title ON titles (title);
