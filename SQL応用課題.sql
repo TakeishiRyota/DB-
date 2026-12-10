@@ -1,3 +1,10 @@
+
+##Q1
+/*
+cd フォルダーまでの絶対ルート\test_db-master
+mysql -u root -p < employees.sql
+USE employees;
+*/
 USE employees;
 
 ##Q2
@@ -22,9 +29,9 @@ ORDER BY
     END,
     first_name ASC;
 
+##Q5
 CREATE TABLE departments_bk LIKE departments;
 
-##Q5
 INSERT INTO departments_bk
 SELECT * FROM departments;
 
@@ -46,3 +53,6 @@ CREATE INDEX idx_title_to_date ON titles (title, to_date);
 CREATE INDEX idx_fname_gender_hire ON employees (first_name, gender, hire_date);
 
 CREATE INDEX idx_title ON titles (title);
+
+##Q9
+-- Q9レポート.md を参照
