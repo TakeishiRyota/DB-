@@ -22,12 +22,12 @@ SELECT first_name
 FROM employees
 ORDER BY
     CASE
-        WHEN gender = 'F' AND birth_date <  '1960-01-01' THEN 1  -- 1. 1960年よりも前に生まれた女性
-        WHEN gender = 'M' AND birth_date >= '1960-01-01' THEN 2  -- 2. 1960年以降に生まれた男性
-        WHEN gender = 'F' THEN 3                                 -- 3. 1以外の女性
-        WHEN gender = 'M' THEN 4                                 -- 4. 2以外の男性
+        WHEN gender = 'F' AND birth_date <  '1960-01-01' THEN 1
+        WHEN gender = 'M' AND birth_date >= '1960-01-01' THEN 2
+        WHEN gender = 'F' THEN 3
+        WHEN gender = 'M' THEN 4
     END,
-    first_name ASC;                                              -- 5. 分類した上でfirst_nameの昇順
+    first_name ASC;
 
 ##Q5
 CREATE TABLE departments_bk LIKE departments;
